@@ -10,32 +10,32 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="cases.css?v=scholar1">
 <script src="works.js?v=scholar1" defer></script>
-<link rel="stylesheet" href="press.css?v=portfolio1">
+<link rel="stylesheet" href="./610/fonts/local-fonts.css">
+<link rel="stylesheet" href="press.css?v=nav2">
 <script src="translations.js" defer></script>
 <link rel="stylesheet" href="about.css?v=scholar1">
 <script src="about.js?v=scholar1" defer></script>
-<script src="app.js?v=portfolio1" defer></script>
+<script src="app.js?v=nav2" defer></script>
+<script src="home-nav.js?v=nav2" defer></script>
 </head>
 <body>
+<nav id="home-nav" lang="en" aria-label="Portfolio" hidden>
+  <button class="wordmark" data-section="landing" aria-label="LU PORTFOLIO — Home">LU<span> PORTFOLIO</span></button>
+  <div class="home-links">
+    <button data-section="landing" aria-current="location">About</button>
+    <button data-section="mediums">Awards &amp; Plans</button>
+    <button data-section="selected-works">Selected Works</button>
+    <button data-section="gallery">Cooperation Projects</button>
+    <a href="https://github.com/610lulu" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <button data-section="photography-project">My Life</button>
+    <button data-section="contacts">Contact</button>
+  </div>
+</nav>
 <main id="main">
 <div id="landing" hidden></div>
-<section id="portfolio" aria-labelledby="portfolio-title" hidden>
-  <div class="portfolio-bar">
-    <h2 id="portfolio-title">
-      <a id="portfolio-link" href="./610/" target="_blank" rel="noopener noreferrer">
-        610 Portfolio
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
-      </a>
-    </h2>
-    <button id="portfolio-top" type="button">
-      <span>Back to top</span>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg>
-    </button>
-  </div>
-  <div class="portfolio-view">
-    <button id="portfolio-enter" type="button" aria-label="View 610 Portfolio"></button>
-    <iframe id="portfolio-frame" title="610 Portfolio" allow="fullscreen"></iframe>
-  </div>
+<section id="portfolio" aria-label="Portfolio" hidden>
+  <button id="portfolio-enter" type="button" aria-label="View 610 Portfolio"></button>
+  <iframe id="portfolio-frame" data-src="./610/" title="610 Portfolio" allow="fullscreen"></iframe>
 </section>
 <div id="inside" class="wrap" hidden></div>
 </main>

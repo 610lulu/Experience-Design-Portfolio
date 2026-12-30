@@ -58,16 +58,6 @@ function homepage(){
  };
  const award=(i,first,second)=>mark(i,first,second,linkTo(works[i]),tr(works[i].credit));
  return `<div class="left-panel"><div class="personal">
-   <div class="byline">
-    <div class="author">
-     <span class="monogram">${monogram}</span>
-     <span>Yilin Lu<small>${t('Interaction Designer','交互设计师')}</small></span>
-    </div>
-    <nav class="profile-nav" aria-label="${t('Navigation','导航')}">
-      <a class="about-link" href="#about" aria-label="${t('About Yilin Lu','About · 关于我')}" lang="en">About</a>
-      ${languageSwitch()}
-    </nav>
-   </div>
    <div class="pitch">
     <h1>${t('From everyday objects<br>to interactive spaces.','从日常物件，<br>到会回应的空间。')}</h1>
     <p>${t('With a strong interest in product-service systems and digital interaction, my work explores how research, strategy, and prototyping can turn complex user needs into clear, meaningful experiences. From spatial thinking to digital interaction, I design experiences that connect people, services, and emerging technologies.','我设计产品和交互装置，让一段熟悉的声音、一次挥手，甚至风向的变化，都能得到回应。')}</p>
@@ -301,9 +291,7 @@ function render(translate=false){
  document.body.classList.toggle('show-profile',profile);
  $('landing').hidden=!home;
  $('portfolio').hidden=!home;
- $('portfolio-top').querySelector('span').textContent=t('Back to top','返回顶部');
- $('portfolio-link').title=t('Open 610 Portfolio in a new tab','在新标签页打开 610 Portfolio');
- $('portfolio-link').setAttribute('aria-label',$('portfolio-link').title);
+ $('home-nav').hidden=!home;
  $('portfolio-enter').setAttribute('aria-label',t('View 610 Portfolio','浏览 610 Portfolio'));
  $('inside').hidden=home;
  document.querySelector('footer').hidden=home;
@@ -347,9 +335,10 @@ let openFolder=null;
 function positionPhoto(link){
  const bounds=link.getBoundingClientRect();
  const photo=link.querySelector('.folder-photo');
- const scale=Math.min(1.58,(innerHeight-32)/photo.offsetHeight);
+ const topInset=$('home-nav').offsetHeight+16;
+ const scale=Math.min(1.58,(innerHeight-topInset-16)/photo.offsetHeight);
  const height=photo.offsetHeight*scale;
- const top=Math.max(16,Math.min(innerHeight-height-16,bounds.top+bounds.height*.43-height));
+ const top=Math.max(topInset,Math.min(innerHeight-height-16,bounds.top+bounds.height*.43-height));
  link.style.setProperty('--lift',(top-bounds.top-photo.offsetTop)+'px');
  link.style.setProperty('--enlarge',scale);
 }
@@ -391,15 +380,5 @@ document.addEventListener('click',e=>{
 function scrollPage(top){
  window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
-$('to-top').onclick=$('portfolio-top').onclick=()=>scrollPage(0);
-$('portfolio-enter').onclick=()=>scrollPage(document.documentElement.scrollHeight);
-// Keep scrolling the main page until the embedded site fills the viewport.
-const portfolioFrame=$('portfolio-frame');
-const portfolioObserver=new IntersectionObserver(([entry])=>{
- if(entry.intersectionRatio>=.01 && !portfolioFrame.hasAttribute('src')){
-   portfolioFrame.src=$('portfolio-link').href;
- }
- $('portfolio-enter').hidden=entry.intersectionRatio>=.98;
-},{threshold:[.01,.98]});
-portfolioObserver.observe($('portfolio'));
+$('to-top').onclick=()=>scrollPage(0);
 render();
