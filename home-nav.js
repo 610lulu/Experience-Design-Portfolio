@@ -9,18 +9,25 @@
  const enter=document.getElementById('portfolio-enter');
  const sections=['mediums','selected-works','gallery','photography-project'];
  const home=new URL(frame.dataset.src,document.baseURI);
- let activeDoc=null, pending=null, timer=0, contactY=-1;
+ let activeDoc=null, pending=null, timer=0;
  function finishLoading(){
    clearInterval(timer);
+   timer=0;
    panel.removeAttribute('aria-busy');
    enter.textContent='';
    enter.hidden=panel.getBoundingClientRect().top<=nav.offsetHeight+2;
+   frame.classList.add('ready');
+   frame.contentWindow.addEventListener('pagehide',()=>{
+     activeDoc=null;
+     watchNavigation();
+   },{once:true});
  }
 
  function mark(id){
    const link=links.querySelector('[data-section="'+id+'"]');
-   if(!link || link.hasAttribute('aria-current'))return;
+   if(link?.hasAttribute('aria-current'))return;
    links.querySelector('[aria-current]')?.removeAttribute('aria-current');
+   if(!link)return;
    link.setAttribute('aria-current','location');
    const box=link.getBoundingClientRect(), area=links.getBoundingClientRect();
    if(box.left<area.left || box.right>area.right){
@@ -31,7 +38,7 @@
  function update(){
    if(nav.hidden)return;
    if(panel.getBoundingClientRect().top>innerHeight*.5){
-     mark(Math.abs(scrollY-contactY)<2 && contactY>=0?'contacts':'landing');
+     mark('landing');
      return;
    }
    if(!activeDoc)return;
@@ -50,7 +57,16 @@
 
  function connect(){
    const doc=frame.contentDocument;
-   if(!doc || doc===activeDoc || doc.URL==='about:blank')return;
+   if(!doc || !timer || doc.URL==='about:blank')return;
+   const project=doc.querySelector('.deepscape-page');
+   if(project && project.querySelector('.project-media')){
+     project.querySelector('.project-eyebrow')?.remove();
+     project.querySelector('a[href="./deepscape-3d.html"]')?.remove();
+     const title=project.querySelector('.project-title');
+     if(title)title.textContent=title.textContent.replace(/^03-/,'');
+     finishLoading();
+     return;
+   }
    if(!doc.querySelector('#root #snapshot-gallery'))return;
    finishLoading();
    activeDoc=doc;
@@ -59,30 +75,41 @@
    const style=doc.createElement('style');
    style.textContent='nav,#hero-section,#philosophy,#github-network,#footer{display:none!important}';
    doc.head.append(style);
+   // Remove both the plan control and its separate, scrollable detail panel.
+   const plan='Research and Study Plan';
+   const about=doc.querySelector('#mediums > section');
+   const row=about?.querySelectorAll('[role="button"] text');
+   const headings=about?.querySelectorAll('div > p:first-child');
+   Array.from(row||[]).find(el=>el.textContent.trim()===plan)?.closest('[role="button"]')?.remove();
+   Array.from(headings||[]).find(el=>el.textContent.trim()===plan)?.parentElement.remove();
    frame.contentWindow.arrangePortfolioOrder?.();
    frame.contentWindow.addEventListener('scroll',update,{passive:true});
-   frame.contentWindow.addEventListener('pagehide',()=>{activeDoc=null},{once:true});
-   frame.classList.add('ready');
    goToSection();
    update();
  }
 
- function openPortfolio(){
-   if(activeDoc){goToSection();return}
-   if(panel.hasAttribute('aria-busy'))return;
+ function watchNavigation(){
+   if(timer)return;
    enter.textContent='';
    panel.setAttribute('aria-busy','true');
    frame.classList.remove('ready');
-   frame.src=home.href;
    // Don't wait for the photo gallery and all its large images to finish loading.
    timer=setInterval(connect,60);
    const request=timer;
    setTimeout(()=>{
-     if(timer!==request || activeDoc)return;
-     finishLoading();
+     if(timer!==request)return;
+     clearInterval(timer);
+     timer=0;
+     panel.removeAttribute('aria-busy');
      enter.textContent=document.documentElement.lang==='en'?'Retry loading portfolio':'重新加载作品集';
      enter.hidden=false;
    },30000);
+ }
+ function openPortfolio(){
+   if(activeDoc){goToSection();return}
+   if(timer)return;
+   watchNavigation();
+   frame.src=home.href;
  }
  frame.addEventListener('load',connect);
 
@@ -91,16 +118,10 @@
    if(!button)return;
    const id=button.dataset.section;
    pending=null;
-   contactY=-1;
-   if(id==='landing'||id==='contacts'){
-     if(id==='contacts'){
-       const contacts=document.querySelector('#landing .contacts');
-       contactY=Math.round(contacts.getBoundingClientRect().top+scrollY-nav.offsetHeight-24);
-       contacts.querySelector('a').focus({preventScroll:true});
-     }
+   if(id==='landing'){
      if(activeDoc)frame.contentWindow.scrollTo(0,0);
      mark(id);
-     scrollPage(Math.max(0,contactY));
+     scrollPage(0);
      return;
    }
    pending=id;
