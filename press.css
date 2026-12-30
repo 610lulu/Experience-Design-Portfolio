@@ -232,3 +232,15 @@
  .pitch .contacts{margin-top:2svh}
  .pitch .contacts a{min-height:1.92em}
 }
+
+#portfolio{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr);border-top:1px solid var(--line)}
+.portfolio-bar,.portfolio-bar a,.portfolio-bar button{display:flex;align-items:center}
+.portfolio-bar{justify-content:space-between;gap:12px;padding:clamp(4px,.6vw,12px) max(20px,2.25vw)}
+.portfolio-bar h2{font:550 clamp(1.12rem,1.5vw,1.6rem)/1.2 var(--title);letter-spacing:-.025em}
+.portfolio-bar a,.portfolio-bar button{gap:.45em;min-height:44px;text-underline-offset:.2em}
+.portfolio-bar button{font-size:clamp(.85rem,1vw,1.05rem);letter-spacing:-.02em}
+.portfolio-bar svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.portfolio-bar a:hover,.portfolio-bar button:hover span{text-decoration:underline}
+.portfolio-view{position:relative;background:#f6f6f6}
+#portfolio-frame{display:block;width:100%;height:100%;border:0}
+#portfolio-enter{position:absolute;inset:0;outline-offset:-4px}

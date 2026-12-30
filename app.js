@@ -300,6 +300,11 @@ function render(translate=false){
  document.body.classList.toggle('reading',!!current);
  document.body.classList.toggle('show-profile',profile);
  $('landing').hidden=!home;
+ $('portfolio').hidden=!home;
+ $('portfolio-top').querySelector('span').textContent=t('Back to top','返回顶部');
+ $('portfolio-link').title=t('Open 610 Portfolio in a new tab','在新标签页打开 610 Portfolio');
+ $('portfolio-link').setAttribute('aria-label',$('portfolio-link').title);
+ $('portfolio-enter').setAttribute('aria-label',t('View 610 Portfolio','浏览 610 Portfolio'));
  $('inside').hidden=home;
  document.querySelector('footer').hidden=home;
  $('landing').innerHTML=home?homepage():'';
@@ -383,5 +388,18 @@ document.addEventListener('click',e=>{
  if(!btn||btn.dataset.language===lang) return;
  lang=btn.dataset.language;save('lang',lang);render(true);
 });
-$('to-top').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+function scrollPage(top){
+ window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+}
+$('to-top').onclick=$('portfolio-top').onclick=()=>scrollPage(0);
+$('portfolio-enter').onclick=()=>scrollPage(document.documentElement.scrollHeight);
+// Keep scrolling the main page until the embedded site fills the viewport.
+const portfolioFrame=$('portfolio-frame');
+const portfolioObserver=new IntersectionObserver(([entry])=>{
+ if(entry.intersectionRatio>=.01 && !portfolioFrame.hasAttribute('src')){
+   portfolioFrame.src=$('portfolio-link').href;
+ }
+ $('portfolio-enter').hidden=entry.intersectionRatio>=.98;
+},{threshold:[.01,.98]});
+portfolioObserver.observe($('portfolio'));
 render();

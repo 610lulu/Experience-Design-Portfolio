@@ -10,15 +10,33 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="cases.css?v=scholar1">
 <script src="works.js?v=scholar1" defer></script>
-<link rel="stylesheet" href="press.css?v=labels1">
+<link rel="stylesheet" href="press.css?v=portfolio1">
 <script src="translations.js" defer></script>
 <link rel="stylesheet" href="about.css?v=scholar1">
 <script src="about.js?v=scholar1" defer></script>
-<script src="app.js?v=labels1" defer></script>
+<script src="app.js?v=portfolio1" defer></script>
 </head>
 <body>
 <main id="main">
 <div id="landing" hidden></div>
+<section id="portfolio" aria-labelledby="portfolio-title" hidden>
+  <div class="portfolio-bar">
+    <h2 id="portfolio-title">
+      <a id="portfolio-link" href="./610/" target="_blank" rel="noopener noreferrer">
+        610 Portfolio
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+    </h2>
+    <button id="portfolio-top" type="button">
+      <span>Back to top</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3m-8 8 8-8 8 8"/></svg>
+    </button>
+  </div>
+  <div class="portfolio-view">
+    <button id="portfolio-enter" type="button" aria-label="View 610 Portfolio"></button>
+    <iframe id="portfolio-frame" title="610 Portfolio" allow="fullscreen"></iframe>
+  </div>
+</section>
 <div id="inside" class="wrap" hidden></div>
 </main>
 <footer class="wrap" hidden><span>© 2026 Yilin Lu</span><button id="to-top">Back to top</button></footer>
