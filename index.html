@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Yilin Lu — Interaction Designer</title>
+<meta name="description" content="Selected interaction design work by Yilin Lu. Product design, service design, interactive installations, generative media and augmented reality.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cases.css?v=scholar1">
+<script src="works.js?v=scholar1" defer></script>
+<link rel="stylesheet" href="press.css?v=labels1">
+<script src="translations.js" defer></script>
+<link rel="stylesheet" href="about.css?v=scholar1">
+<script src="about.js?v=scholar1" defer></script>
+<script src="app.js?v=labels1" defer></script>
+</head>
+<body>
+<main id="main">
+<div id="landing" hidden></div>
+<div id="inside" class="wrap" hidden></div>
+</main>
+<footer class="wrap" hidden><span>© 2026 Yilin Lu</span><button id="to-top">Back to top</button></footer>
+<dialog id="viewer" aria-label="Gallery">
+  <div class="viewer-bar">
+    <span id="gallery-title"></span>
+    <div id="gallery-language"></div>
+    <button id="fit" class="icon"></button>
+    <button id="close" class="icon"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
+  </div>
+  <div class="gallery-main"><div id="stage"><img id="plate" draggable="false" alt=""></div>
+    <section id="gallery-notes" lang="zh-CN" hidden></section>
+  </div>
+  <div class="viewer-nav"><button id="prev">Previous</button><span id="counter" aria-live="polite"></span><button id="next">Next</button></div>
+</dialog>
+</body>
+</html>

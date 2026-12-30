@@ -1,0 +1,35 @@
+@font-face{font-family:Inter;src:url(assets/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Tight;src:url(assets/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{--ink:#111216;--blue:#204cff;--soft:#65666c;--line:#e1e2e7;--gutter:clamp(24px,4.25vw,95px);--gap:clamp(14px,1.32vw,30px);--title:Tight,Inter,"PingFang SC","Microsoft YaHei",sans-serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+html{color:var(--ink);background:#fff;font-family:Inter,"PingFang SC","Microsoft YaHei",sans-serif;scroll-padding:12px;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+body,h1,h2,h3,h4,p,dl,dd,figure{margin:0}
+body{min-height:100svh;display:flex;flex-direction:column}
+main{flex:1}
+button,a{color:inherit;cursor:pointer;touch-action:manipulation}
+button{font:inherit;padding:0;border:0;background:none}
+a{text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
+img,svg{display:block}
+img{max-width:100%}
+button,a{transition:color .18s ease}
+::selection{background:#203eed;color:white}
+.wrap{width:calc(100% - 2 * var(--gutter));max-width:1960px;margin-inline:auto}
+
+.language,footer{display:flex;align-items:center}
+footer{justify-content:space-between}
+.language{gap:9px;font-size:.9em}
+.language button{min-height:44px;letter-spacing:-.02em;font-weight:500}
+.language button[lang="zh-CN"]{font-size:.96em}
+.language span{color:#b1b1b4;font-weight:350}
+.language [aria-pressed=false]{color:#74757a}
+
+footer{border-top:1px solid var(--line);padding:25px 0 29px;margin-top:clamp(76px,7.75vw,158px);font-size:.9rem;color:var(--soft);letter-spacing:-.02em}
+footer button{min-height:40px}
+@media(hover:hover){footer button:hover,.text-link:hover{color:var(--blue)}}
+@media(max-width:660px){
+ :root{--gutter:5.1vw}
+ .language{gap:6px}
+ footer{padding-block:14px 20px;margin-top:60px;font-size:.83rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
