@@ -70,7 +70,7 @@ function homepage(){
    </div>
    <div class="pitch">
     <h1>${t('From everyday objects<br>to interactive spaces.','从日常物件，<br>到会回应的空间。')}</h1>
-    <p>${t('I design products and installations that respond to a familiar voice, a moving hand, or a change in the wind.','我设计产品和交互装置，让一段熟悉的声音、一次挥手，甚至风向的变化，都能得到回应。')}</p>
+    <p>${t('With a strong interest in product-service systems and digital interaction, my work explores how research, strategy, and prototyping can turn complex user needs into clear, meaningful experiences. From spatial thinking to digital interaction, I design experiences that connect people, services, and emerging technologies.','我设计产品和交互装置，让一段熟悉的声音、一次挥手，甚至风向的变化，都能得到回应。')}</p>
     ${contactLinks()}
    </div>
   </div>
