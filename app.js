@@ -29,28 +29,14 @@ function contactLinks(){
   ${rows.map(([name,href,text,icon])=>`<a href="${href}" aria-label="${name} · ${text}" title="${name}" ${href.startsWith('https:')?'target="_blank" rel="noopener noreferrer"':''}>${icon}<span>${text}</span></a>`).join('')}
  </address>`;
 }
-const coverAsset=number=>siteImage('assets/covers/'+number+'.png');
-const homepageCovers={
- vitavoice:[1,1600,900],
- nomad:[2,1604,900],
- thermia:[3,1601,900],
- palimflux:[4,1600,900],
- 'startup-town':[5,1603,902]
-};
 const monogram='<svg viewBox="0 0 52 34" width="52" height="34" aria-hidden="true"><path fill="currentColor" d="M0 1h10.2l4.6 11L25.5 1h11.2L18.1 20l-3.6 13H5.1l4-14zM38.7 1h9.4l-6.7 24H52l-2.2 8H29.8z"/></svg>';
 function homepage(){
- const folder=p=>{
-   const [number,width,height]=homepageCovers[p.id];
-   const description=p.name+' · '+tr(p.category);
-   return `<a href="${linkTo(p)}" class="folder ${p.id}" aria-label="${description}">
-    <span class="folder-back" aria-hidden="true"></span>
-    <span class="loose-page" aria-hidden="true"></span>
-    <span class="folder-photo">
-     <img src="${coverAsset(number)}" width="${width}" height="${height}" alt="${description}" draggable="false" decoding="async" fetchpriority="${number===1?'high':number>3?'low':'auto'}">
-    </span>
-    <span class="folder-face" aria-hidden="true"><span class="folder-number">${String(number).padStart(2,'0')}</span></span>
-   </a>`;
- };
+ const projectLink=(p,i)=>`<a href="${linkTo(p)}" class="project-link">
+   <span class="project-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span>
+   <span class="project-name">${p.name}</span>
+   <span class="project-type">${tr(p.category)}</span>
+   <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 27 27 5M6 5h21v21"/></svg>
+ </a>`;
  const mark=(key,first,second,href,description)=>{
    const label=`<span>${first}</span> <span>${second}</span>`;
    if(!href)return `<span class="mark mark-${key}" lang="en">${label}</span>`;
@@ -79,9 +65,9 @@ function homepage(){
    <div class="legal"><span>© 2026 Yilin Lu</span><span>${t('All rights reserved.','保留所有权利。')}</span></div>
   </section>
   </div>
-  <section class="archive" aria-label="${t('Selected projects','精选项目')}">
-   <div class="folders">${works.map(folder).join('')}</div>
-  </section>`;
+  <nav class="project-index" aria-label="${t('Selected projects','精选项目')}">
+   ${works.map(projectLink).join('')}
+  </nav>`;
 }
 function languageSwitch(){
  return `<div class="language" role="group" aria-label="${t('Language','语言')}">
@@ -277,6 +263,7 @@ function render(translate=false){
   (stage.scrollTop+stage.clientHeight/2)/stage.scrollHeight
  ]:null;
  const y=scrollY;
+ const portfolioTop=translate&&!$('landing').hidden?$('portfolio').getBoundingClientRect().top:null;
  const point=translate&&current&&y>0?readingPoint():null;
  const wasOpen=translate && document.querySelector('.project-notes')?.open;
  const endOffset=point?document.querySelector('.reader-end').getBoundingClientRect().top:null;
@@ -294,12 +281,18 @@ function render(translate=false){
  $('landing').hidden=!home;
  $('portfolio').hidden=!home;
  $('home-nav').hidden=!home;
+ $('home-language').innerHTML=home?languageSwitch():'';
+ if(home){
+   const nav=$('home-nav');
+   nav.setAttribute('aria-label',t('Portfolio','作品集'));
+   nav.querySelector('.wordmark').setAttribute('aria-label',t('LU PORTFOLIO — Home','LU PORTFOLIO — 首页'));
+   nav.querySelector('[data-section="mediums"]').textContent=t('About','关于我');
+   nav.querySelector('[data-section="photography-project"]').textContent=t('My Life','我的生活');
+ }
  $('portfolio-enter').setAttribute('aria-label',t('View 610 Portfolio','浏览 610 Portfolio'));
  $('inside').hidden=home;
  document.querySelector('footer').hidden=home;
  $('landing').innerHTML=home?homepage():'';
- if(home)bindFolders();
- else openFolder=null;
  $('inside').innerHTML=current?project(current):profile?aboutPage():'';
  pages=[...document.querySelectorAll('.pdf-pages .sheet')];
  $('to-top').textContent=t('Back to top','回到顶部');
@@ -312,13 +305,16 @@ function render(translate=false){
  if(point&&current){
    if(endOffset<innerHeight*.5) window.scrollBy(0,document.querySelector('.reader-end').getBoundingClientRect().top-endOffset);
    else restorePoint(point);
+ }else if(home&&portfolioTop!==null&&portfolioTop<innerHeight){
+   // Keep the embedded section in place when the translated introduction changes height.
+   window.scrollBy(0,$('portfolio').getBoundingClientRect().top-portfolioTop);
  }else window.scrollTo(0,translate?y:home?homeY:0);
  if(inViewer){
    showImage(pos);
    if(center)zoomTo(true,center);
  }
  if(translate) {
-   const group=inViewer?$('gallery-language'):document.querySelector('main');
+   const group=inViewer?$('gallery-language'):home?$('home-language'):$('inside');
    group.querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});
  }else if(!home) {
    const record=profileTarget&&$(profileTarget);
@@ -332,48 +328,6 @@ function render(translate=false){
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 window.addEventListener('scroll',()=>{if(!$('landing').hidden) homeY=window.scrollY},{passive:true});
 window.addEventListener('hashchange',()=>render());
-// A lifted print stays within the viewport even when its folder is near the top.
-let openFolder=null;
-function positionPhoto(link){
- const bounds=link.getBoundingClientRect();
- const photo=link.querySelector('.folder-photo');
- const topInset=$('home-nav').offsetHeight+16;
- const scale=Math.min(1.58,(innerHeight-topInset-16)/photo.offsetHeight);
- const height=photo.offsetHeight*scale;
- const top=Math.max(topInset,Math.min(innerHeight-height-16,bounds.top+bounds.height*.43-height));
- link.style.setProperty('--lift',(top-bounds.top-photo.offsetTop)+'px');
- link.style.setProperty('--enlarge',scale);
-}
-function showFolder(link){
- if(openFolder && openFolder!==link)openFolder.classList.remove('is-open');
- openFolder=link;
- positionPhoto(link);
- link.classList.add('is-open');
-}
-function hideFolder(link){
- if(openFolder!==link)return;
- link.classList.remove('is-open');
- openFolder=null;
-}
-function bindFolders(){
- openFolder=null;
- for(const link of document.querySelectorAll('.folder')){
-   link.addEventListener('pointerenter',event=>{
-     if(event.pointerType==='mouse'||event.pointerType==='pen')showFolder(link);
-   });
-   link.addEventListener('pointerleave',()=>{if(!link.matches(':focus-visible'))hideFolder(link)});
-   link.addEventListener('focus',()=>{if(link.matches(':focus-visible'))showFolder(link)});
-   link.addEventListener('blur',()=>hideFolder(link));
-   link.addEventListener('keydown',event=>{
-     if(event.key==='Escape')hideFolder(link);
-   });
- }
-}
-function fitPhoto(){
- if(openFolder&&openFolder.isConnected)positionPhoto(openFolder);
-}
-window.addEventListener('scroll',fitPhoto,{passive:true});
-window.addEventListener('resize',fitPhoto);
 document.addEventListener('click',e=>{
  const btn=e.target.closest('[data-language]');
  if(!btn||btn.dataset.language===lang) return;
