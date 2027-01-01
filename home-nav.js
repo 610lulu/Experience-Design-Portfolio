@@ -62,6 +62,11 @@
    if(project && project.querySelector('.project-media')){
      project.querySelector('.project-eyebrow')?.remove();
      project.querySelector('a[href="./deepscape-3d.html"]')?.remove();
+     const back=project.querySelector('.project-back');
+     if(back){
+       back.textContent='Back';
+       back.style.textTransform='none';
+     }
      const title=project.querySelector('.project-title');
      if(title)title.textContent=title.textContent.replace(/^03-/,'');
      finishLoading();
