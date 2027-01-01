@@ -95,13 +95,18 @@ function returnLink(){
  return `<a class="all-link text-link" href="#home" aria-label="${label}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg>${label}</a>`;
 }
 let gallery=[],current=null;
+// Both editions use a text cover. Subsequent English boards carry their own copy.
+const hasCaption=index=>index===0 || lang==='zh';
+function teamLabel(p){
+ return p.team===1?t('Individual project','个人项目'):t('Team of '+p.team,p.team+' 人合作');
+}
 function coverText(p){
  return `<div class="cover-copy">
    <div class="eyebrow">${tr(p.category)}</div>
    <h2>${p.name}</h2>
    <p>${tr(p.summary)}</p>
    <div class="credits">
-     <p>${p.dates}　·　${p.team===1?'个人项目':p.team+' 人合作'}</p>
+     <p>${p.dates}　·　${teamLabel(p)}</p>
      <p>${tr(p.role)}</p><p>${tr(p.credit)}</p>
    </div>
  </div>`;
@@ -117,18 +122,18 @@ function readingText(slide,index){
 }
 function sheet(p,slide,i){
  const {image,label}=slide;
- const cover=lang==='zh' && i===0;
+ const cover=i===0;
  const alt=cover ? tr(p.heroAlt||p.alt) : p.name+' · '+label;
  return `<figure class="sheet${cover?' title-sheet':''}">
    <button type="button" data-image="${i}" class="board" aria-label="${t('Enlarge page '+(i+1),'放大第 '+(i+1)+' 页原图')} · ${label}">
     <img src="${asset(cover?p.hero:image)}" alt="${alt}" ${cover?'':'width="2000" height="1125"'} loading="${i<2?'eager':'lazy'}" fetchpriority="${i===0?'high':'auto'}">
    </button>
-   ${lang==='zh'?'<figcaption>'+readingText(slide,i)+'</figcaption>':''}
+   ${hasCaption(i)?'<figcaption>'+readingText(slide,i)+'</figcaption>':''}
  </figure>`;
 }
 function project(p) {
  const next=works[(works.indexOf(p)+1)%works.length];
- gallery=p.labels.map((_,i)=>({image:!i&&lang==='zh'&&p.zoomHero?p.hero:p.start+i,label:fmt(p,i)}));
+ gallery=p.labels.map((_,i)=>({image:!i&&p.zoomHero?p.hero:p.start+i,label:fmt(p,i)}));
  return `<article class="case ${p.id}">
   <header class="reading-bar">
     ${returnLink()}
@@ -142,7 +147,7 @@ function project(p) {
    <details class="project-notes" open>
     <summary>${t('Project notes','项目说明')}</summary>
     <p>${tr(p.summary)}</p>
-    <p>${p.dates} · ${p.team===1?t('Individual project','个人项目'):t('Team of '+p.team,p.team+' 人合作')} · ${tr(p.role)}</p>
+    <p>${p.dates} · ${teamLabel(p)} · ${tr(p.role)}</p>
     <p>${tr(p.credit)}</p>
     ${p.chapters.map(([title,body])=>`<h3>${tr(title)}</h3><p>${tr(body)}</p>`).join('')}
     ${p.links?`<div class="resources">${p.links.map(([name,url])=>'<a target="_blank" rel="noopener noreferrer" href="https://github.com/610lulu/'+url+'">'+name+'</a>').join('')}</div>`:''}
@@ -213,8 +218,8 @@ function showImage(index){
  dialog.setAttribute('aria-label',current.name+t(' gallery',' 图集'));
  if(!$('gallery-language').childElementCount) $('gallery-language').innerHTML=languageSwitch();
  const notes=$('gallery-notes');
- notes.hidden=lang!=='zh';
- notes.innerHTML=lang==='zh'?readingText(slide,pos):'';
+ notes.hidden=!hasCaption(pos);
+ notes.innerHTML=notes.hidden?'':readingText(slide,pos);
  notes.scrollTop=0;
  if(!dialog.open){
    dialog.showModal();

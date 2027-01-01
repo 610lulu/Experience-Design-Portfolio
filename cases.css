@@ -62,8 +62,8 @@ html.locked{overflow:hidden}
 .reading-bar .language [aria-pressed=true]{color:var(--ink);font-weight:670}
 .reading-bar .language button:hover{color:var(--blue)}
 .sheet .board{display:block;width:100%;cursor:zoom-in;min-width:0}
-.bilingual .sheet{width:min(95%,1680px);display:grid;grid-template-columns:66% minmax(0,1fr);align-items:center}
-.bilingual .title-sheet{grid-template-columns:42% 58%;min-height:min(44vw,778px);background:#fcf9f5}
+.bilingual .sheet,.pdf-pages .title-sheet{width:min(95%,1680px);display:grid;grid-template-columns:66% minmax(0,1fr);align-items:center}
+.pdf-pages .title-sheet{grid-template-columns:42% 58%;min-height:min(44vw,778px);background:#fcf9f5}
 .title-sheet .board{grid-area:1/2;position:relative;align-self:stretch;overflow:hidden}
 .title-sheet .board img{height:100%;width:100%;object-fit:cover;position:absolute;inset:0}
 .nomad .title-sheet{min-height:min(31vw,550px)}
@@ -102,9 +102,9 @@ html.locked{overflow:hidden}
  #gallery-notes .cover-copy h2{font-size:1.6em}
 }
 @media(max-width:760px){
- .bilingual .sheet,.bilingual .sheet.title-sheet{display:block;width:100%}
- .bilingual .title-sheet .board{aspect-ratio:16/10}
- .nomad .bilingual .title-sheet .board{aspect-ratio:16/9}
+ .bilingual .sheet,.pdf-pages .title-sheet{display:block;width:100%}
+ .title-sheet .board{aspect-ratio:16/10}
+ .nomad .title-sheet .board{aspect-ratio:16/9}
  .cover-copy{padding:25px 5vw 32px}
  .cover-copy h2{font-size:clamp(2.6rem,10vw,4rem);margin:.3em 0}
  .credits{margin-top:1.25em;padding-top:1em}
