@@ -95,8 +95,6 @@ function returnLink(){
  return `<a class="all-link text-link" href="#home" aria-label="${label}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg>${label}</a>`;
 }
 let gallery=[],current=null;
-// Both editions use a text cover. Subsequent English boards carry their own copy.
-const hasCaption=index=>index===0 || lang==='zh';
 function teamLabel(p){
  return p.team===1?t('Individual project','个人项目'):t('Team of '+p.team,p.team+' 人合作');
 }
@@ -113,7 +111,7 @@ function coverText(p){
 }
 function readingText(slide,index){
  if(!index) return coverText(current);
- const [heading,...paragraphs]=readings[slide.image];
+ const [heading,...paragraphs]=readings[lang][slide.image];
  return `<div class="reading-copy">
   <div class="eyebrow">${String(index+1).padStart(2,'0')}　/　${slide.label}</div>
   <h2>${heading}</h2>
@@ -128,7 +126,7 @@ function sheet(p,slide,i){
    <button type="button" data-image="${i}" class="board" aria-label="${t('Enlarge page '+(i+1),'放大第 '+(i+1)+' 页原图')} · ${label}">
     <img src="${asset(cover?p.hero:image)}" alt="${alt}" ${cover?'':'width="2000" height="1125"'} loading="${i<2?'eager':'lazy'}" fetchpriority="${i===0?'high':'auto'}">
    </button>
-   ${hasCaption(i)?'<figcaption>'+readingText(slide,i)+'</figcaption>':''}
+   <figcaption>${readingText(slide,i)}</figcaption>
  </figure>`;
 }
 function project(p) {
@@ -140,7 +138,7 @@ function project(p) {
     <div class="reader-title"><h1>${p.name}</h1><span id="page-position">1 / ${gallery.length}</span></div>
     ${languageSwitch()}
   </header>
-  <section class="pdf-pages${lang==='zh'?' bilingual':''}" aria-label="${p.name} · ${t('Project pages','项目展板')}">
+  <section class="pdf-pages" aria-label="${p.name} · ${t('Project pages','项目展板')}">
    ${gallery.map((slide,i)=>sheet(p,slide,i)).join('')}
   </section>
   <div class="reader-end wrap">
@@ -218,8 +216,7 @@ function showImage(index){
  dialog.setAttribute('aria-label',current.name+t(' gallery',' 图集'));
  if(!$('gallery-language').childElementCount) $('gallery-language').innerHTML=languageSwitch();
  const notes=$('gallery-notes');
- notes.hidden=!hasCaption(pos);
- notes.innerHTML=notes.hidden?'':readingText(slide,pos);
+ notes.innerHTML=readingText(slide,pos);
  notes.scrollTop=0;
  if(!dialog.open){
    dialog.showModal();
