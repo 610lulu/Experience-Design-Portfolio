@@ -180,17 +180,23 @@ html:has(.show-home){background:#000;scroll-padding-top:0}
  .wordmark span{display:none}
  .home-links{font-size:12px;gap:16px}
 }
-@media(max-width:425px){
+@media(max-width:480px){
  #home-nav,.home-links{gap:10px}
  .home-links>*{letter-spacing:.02em}
  #home-language{padding-left:8px}
  #home-language .language{gap:1px}
 }
-@media(max-width:350px){
+@media(max-width:405px){
  #home-nav{padding-inline:3vw}
  #home-nav,.home-links{gap:8px}
- .home-links{font-size:11px}
+ .home-links:lang(en)>*{letter-spacing:0}
  #home-language button{min-width:30px}
+}
+@media(max-width:379px){
+ .home-links:lang(en){font-size:11px}
+}
+@media(max-width:350px){
+ .home-links:lang(en)>*{max-width:5.2em;white-space:normal;justify-content:center;line-height:1.2}
 }
 #portfolio{position:relative;height:calc(100vh - var(--nav-height));height:calc(100dvh - var(--nav-height));background:#060b10}
 #portfolio-frame{display:block;width:100%;height:100%;border:0}

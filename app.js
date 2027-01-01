@@ -288,7 +288,7 @@ function render(translate=false){
    nav.querySelector('.wordmark').setAttribute('aria-label',t('LU PORTFOLIO — Home','LU PORTFOLIO — 首页'));
    nav.querySelector('.home-links [data-section="landing"]').textContent=t('Main Projects','主要项目');
    nav.querySelector('[data-section="mediums"]').textContent=t('About','关于我');
-   nav.querySelector('[data-section="photography-project"]').textContent=t('My Life','我的生活');
+   nav.querySelector('[data-section="photography-project"]').textContent=t('Creative Imagery','创意影像');
  }
  $('portfolio-enter').setAttribute('aria-label',t('View 610 Portfolio','浏览 610 Portfolio'));
  $('inside').hidden=home;
