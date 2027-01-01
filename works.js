@@ -69,7 +69,7 @@ const works = [
  summary:["An augmented reality experience for Tsinghua Science and Technology Park. A lunch break becomes a chance to discover a new place and meet the people who work next door.","为清华科技园设计的增强现实体验。利用一次午休，园区里的人就能发现新去处，也能认识隔壁公司的人。"],
  role:["Design research and AR design","设计研究与 AR 设计"],
  credit:["Selected for The Future Laboratory, Tsinghua University","入选清华大学未来实验室"],
- hero:"startup-town",heroAlt:["Campus courtyard and glowing paths in the digital park","数字园区中的广场与发光路径"],heading:["A day in the park","园区里的一天"],
+ hero:"startup-town-ar.png",zoomHero:true,heroAlt:["An AR explorer on a phone screen asks, “What does that company do?”","手机屏幕中的 AR 探险家问：“那家公司是做什么的？”"],heading:["A day in the park","园区里的一天"],
  chapters:[
   [["Shared spaces, separate routines","擦肩而过的邻居"],["Across more than ten site visits, conversations with 25 people and around 62 survey responses, we found that people from different companies passed through the same places. Few had a reason to stop and talk.","经过十余次实地走访，与 25 人交流并收集约 62 份问卷后，我们发现不同公司的员工经常经过同一片公共空间，却很少有理由停下来相互认识。"],"places"],
   [["An excuse to say hello","从一张 AR 名片开始"],["Visitors create an explorer, exchange AR business cards and ask an AI guide about nearby companies. At lunch, scanning a storefront adds a location to the map and introduces the visitor to a company mascot.","访客创建自己的探险家，交换 AR 名片，也能向 AI 向导打听附近的公司。午休时扫描店铺，就能在地图上解锁地点，遇见企业吉祥物。"],"arcard"],

@@ -71,6 +71,9 @@ html.locked{overflow:hidden}
 .nomad .title-sheet .board img{object-fit:contain}
 .nomad .title-sheet,.palimflux .title-sheet,.thermia .title-sheet{background:#121316;color:white}
 .startup-town .title-sheet{background:#f4f4ff}
+.startup-town .title-sheet .board{background:white}
+/* The artwork occupies the upper five sixths of the square PNG. */
+.startup-town .title-sheet .board img{object-fit:contain;height:120%}
 .eyebrow{font-size:.89em;font-weight:520;letter-spacing:.04em;color:var(--soft)}
 .cover-copy{padding:clamp(26px,3.75vw,76px);font-size:clamp(1rem,1.25vw,1.4rem);line-height:1.76}
 .cover-copy h2{font:580 clamp(2.5rem,5vw,6rem)/1.06 var(--title);letter-spacing:-.045em;margin:.46em 0}
@@ -105,6 +108,7 @@ html.locked{overflow:hidden}
  .bilingual .sheet,.pdf-pages .title-sheet{display:block;width:100%}
  .title-sheet .board{aspect-ratio:16/10}
  .nomad .title-sheet .board{aspect-ratio:16/9}
+ .startup-town .title-sheet .board{aspect-ratio:6/5}
  .cover-copy{padding:25px 5vw 32px}
  .cover-copy h2{font-size:clamp(2.6rem,10vw,4rem);margin:.3em 0}
  .credits{margin-top:1.25em;padding-top:1em}
