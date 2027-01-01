@@ -7,7 +7,7 @@
  const panel=document.getElementById('portfolio');
  const frame=document.getElementById('portfolio-frame');
  const enter=document.getElementById('portfolio-enter');
- const sections=['mediums','selected-works','gallery','photography-project'];
+ const sections=['mediums','selected-works','photography-project'];
  const home=new URL(frame.dataset.src,document.baseURI);
  let activeDoc=null, pending=null, timer=0;
  function finishLoading(){
@@ -127,9 +127,9 @@
    if(!button)return;
    const id=button.dataset.section;
    pending=null;
-   if(id==='landing'){
+   if(id==='landing'||id==='contact'){
      if(activeDoc)frame.contentWindow.scrollTo(0,0);
-     mark(id);
+     mark('landing');
      scrollPage(0);
      return;
    }
