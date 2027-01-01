@@ -73,7 +73,11 @@
    // Keep the original layout anchors used by 610's section ordering script.
    // Only the embedded view omits the duplicate navigation, bio, graph and footer.
    const style=doc.createElement('style');
-   style.textContent='nav,#hero-section,#philosophy,#github-network,#footer{display:none!important}';
+   style.textContent=`
+     nav,#hero-section,#philosophy,#github-network,#footer,
+     [code-path^="src/components/FluidBackground.tsx:"]{display:none!important}
+     html,body,#root,#gallery{background:#05080a}
+   `;
    doc.head.append(style);
    // Remove both the plan control and its separate, scrollable detail panel.
    const plan='Research and Study Plan';
