@@ -286,6 +286,7 @@ function render(translate=false){
    const nav=$('home-nav');
    nav.setAttribute('aria-label',t('Portfolio','作品集'));
    nav.querySelector('.wordmark').setAttribute('aria-label',t('LU PORTFOLIO — Home','LU PORTFOLIO — 首页'));
+   nav.querySelector('.home-links [data-section="landing"]').textContent=t('Main Projects','主要项目');
    nav.querySelector('[data-section="mediums"]').textContent=t('About','关于我');
    nav.querySelector('[data-section="photography-project"]').textContent=t('My Life','我的生活');
  }
